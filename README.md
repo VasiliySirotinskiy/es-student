@@ -62,3 +62,5 @@
 ![3.3.5](https://github.com/VasiliySirotinskiy/es-student/actions/workflows/check-3-3-5.yml/badge.svg)
 
 ![4.1.1](https://github.com/VasiliySirotinskiy/es-student/actions/workflows/check-4-1-1.yml/badge.svg)
+
+![4.1.2](https://github.com/VasiliySirotinskiy/es-student/actions/workflows/check-4-1-2.yml/badge.svg)
