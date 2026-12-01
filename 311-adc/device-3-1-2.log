@@ -3,28 +3,48 @@
 устройство: 2e8a:000a
 серийный номер: 5303284728D63F9C
 порт: COM7
-начало: 2026-10-31T01:52:42
+начало: 2026-12-01T21:01:01
    0.000 --> 
-   0.555 --> info
-   0.617 <-- info
-   0.617 <-- name: es-adc
-   0.618 <-- version: 1.0.0
-   0.618 <-- project: 311-adc
-   0.618 <-- repo: https://github.com/VasiliySirotinskiy/es-student
-   0.618 <-- board: pico
-   0.618 <-- serial: 5303284728D63F9C
-   0.618 <-- chip: manufacturer 0x927, part 0x0002, revision 2
-   0.618 <-- pico-sdk: 2.3.0
-   1.560 --> get_temp
-   1.621 <-- get_temp
-   1.622 <-- temp: 29.9 C
-   2.567 --> get_temp
-   2.630 <-- get_temp
-   2.630 <-- temp: 29.5 C
-   3.578 --> get_temp
-   3.640 <-- get_temp
-   3.641 <-- temp: 29.5 C
-   4.639 --> get_voltage
-   4.702 <-- get_voltage
-   4.703 <-- voltage: 0.575 V
-итог: отправлено кадров 6, принято строк 17
+   0.562 --> help
+   0.564 <-- help
+   0.564 <-- help             list of commands
+   0.564 <-- info             device passport
+   0.564 <-- get_voltage      voltage on GP26, ADC input 0
+   0.564 <-- get_temp         chip temperature, degrees Celsius
+   0.564 <-- tm_start         start telemetry: tm_start [<period_ms>]
+   0.564 <-- tm_stop          stop telemetry
+   0.565 <-- charge_on        charge RC circuit
+   0.565 <-- charge_off       discharge RC circuit
+   0.565 <-- uptime           time since reset
+   0.565 <-- led_enable       turn LED on
+   0.565 <-- led_disable      turn LED off
+   0.565 <-- led_blink        blink LED
+   0.565 <-- led_period       set blink period: led_period <period_ms>
+   0.565 <-- button           button state and press count
+   0.565 <-- pi_start         start pi calculation: pi_start [<terms>]
+   0.565 <-- pi               pi result or calculation state
+   0.565 <-- profiling        stopwatches: count, mean and maximum
+   0.624 <-- profiling_reset  reset stopwatch results
+   1.625 --> info
+   1.686 <-- info
+   1.686 <-- name: es-adc
+   1.687 <-- version: 1.0.0
+   1.687 <-- project: 311-adc
+   1.688 <-- repo: https://github.com/VasiliySirotinskiy/es-student
+   1.688 <-- board: pico
+   1.688 <-- serial: 5303284728D63F9C
+   1.688 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.689 <-- pico-sdk: 2.3.0
+   2.627 --> get_temp
+   2.689 <-- get_temp
+   2.858 <-- temp: 27.1 C
+   3.671 --> get_temp
+   3.732 <-- get_temp
+   3.733 <-- temp: 28.5 C
+   4.674 --> get_temp
+   4.735 <-- get_temp
+   4.736 <-- temp: 28.1 C
+   5.678 --> get_voltage
+   5.739 <-- get_voltage
+   5.740 <-- voltage: 0.667 V
+итог: отправлено кадров 7, принято строк 36
