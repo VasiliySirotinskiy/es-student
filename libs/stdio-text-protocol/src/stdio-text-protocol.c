@@ -16,48 +16,7 @@ void stdio_text_protocol_init(void)
     command = (command_t){0};
 }
 
-static const command_t *parse_line(void)
-{
-    command = (command_t){0};
-    command.truncated = overflow;
-    char *cursor = line;
-
-    while (*cursor != '\0')
-    {
-        while (*cursor == ' ')
-        {
-            *cursor++ = '\0';
-        }
-
-        if (*cursor == '\0')
-        {
-            break;
-        }
-
-        char *word = cursor;
-        while (*cursor != '\0' && *cursor != ' ')
-        {
-            cursor++;
-        }
-
-        if (command.name == NULL)
-        {
-            command.name = word;
-        }
-        else if (command.argc < STDIO_TEXT_PROTOCOL_MAX_ARGS)
-        {
-            command.argv[command.argc++] = word;
-        }
-        else
-        {
-            command.truncated = true;
-        }
-    }
-
-    return command.name != NULL ? &command : NULL;
-}
-
-const command_t *stdio_text_protocol_handle(void)
+const char *stdio_text_protocol_handle_line(bool *truncated)
 {
     int symbol = getchar_timeout_us(0);
 
@@ -75,10 +34,10 @@ const command_t *stdio_text_protocol_handle(void)
 
         putchar('\n');
         line[line_length] = '\0';
-        const command_t *result = parse_line();
+        *truncated = overflow;
         line_length = 0;
         overflow = false;
-        return result;
+        return line;
     }
 
     if (symbol == 0x08 || symbol == 0x7f)
@@ -107,4 +66,65 @@ const command_t *stdio_text_protocol_handle(void)
     }
 
     return NULL;
+}
+
+static const command_t *read_command(bool keep_tail)
+{
+    bool truncated;
+    if (stdio_text_protocol_handle_line(&truncated) == NULL)
+    {
+        return NULL;
+    }
+
+    command = (command_t){.truncated = truncated};
+    char *cursor = line;
+    while (*cursor != '\0')
+    {
+        if (*cursor == ' ')
+        {
+            ++cursor;
+            continue;
+        }
+
+        if (command.name == NULL)
+        {
+            command.name = cursor;
+        }
+        else if (command.argc < STDIO_TEXT_PROTOCOL_MAX_ARGS)
+        {
+            command.argv[command.argc++] = cursor;
+        }
+        else
+        {
+            command.truncated = true;
+            break;
+        }
+
+        while (*cursor != '\0' && *cursor != ' ')
+        {
+            ++cursor;
+        }
+
+        if (*cursor == ' ')
+        {
+            *cursor++ = '\0';
+            if (keep_tail && command.argc == STDIO_TEXT_PROTOCOL_MAX_ARGS)
+            {
+                command.tail = cursor;
+                break;
+            }
+        }
+    }
+
+    return command.name != NULL ? &command : NULL;
+}
+
+const command_t *stdio_text_protocol_handle(void)
+{
+    return read_command(false);
+}
+
+const command_t *stdio_text_protocol_handle_with_tail(void)
+{
+    return read_command(true);
 }
