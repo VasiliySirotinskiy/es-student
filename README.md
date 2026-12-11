@@ -1,4 +1,4 @@
-﻿# es-student
+# es-student
 
 ![1.1.1](https://github.com/VasiliySirotinskiy/es-student/actions/workflows/check-1-1-1.yml/badge.svg)
 ![1.1.2](https://github.com/VasiliySirotinskiy/es-student/actions/workflows/check-1-1-2.yml/badge.svg)
@@ -80,3 +80,5 @@
 ![4.2.4](https://github.com/VasiliySirotinskiy/es-student/actions/workflows/check-4-2-4.yml/badge.svg)
 
 ![4.3.1](https://github.com/VasiliySirotinskiy/es-student/actions/workflows/check-4-3-1.yml/badge.svg)
+
+![4.3.2](https://github.com/VasiliySirotinskiy/es-student/actions/workflows/check-4-3-2.yml/badge.svg)
